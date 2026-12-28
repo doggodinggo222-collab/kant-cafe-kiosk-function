@@ -20,7 +20,11 @@ def print_menu(menus):
         print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
     print("0. 결제하기")
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
-
+def find_menu(menus, choice):
+    for menu in menus:
+        if menu["id"] == choice:
+            return menu
+    return None
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
 
 # TODO 4. calc_total : 장바구니의 합계를 구한다
@@ -36,12 +40,7 @@ while True:
     if choice == 0:
         break
 
-    selected = None
-    for menu in menus:
-        if menu["id"] == choice:
-            selected = menu
-            break
-
+    selected = find_menu(menus, choice)
     if selected is None:
         print("없는 메뉴입니다. 다시 선택해주세요.")
         continue
